@@ -53,6 +53,12 @@ body.dark {
   box-sizing: border-box;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 html {
   scroll-behavior: smooth;
   font-size: 16px;
@@ -66,7 +72,6 @@ body {
   font-size: 1rem;
   line-height: 1.58;
   transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
-  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -251,11 +256,11 @@ h1, h2, h3, p {
 }
 
 h1 {
-  font-size: clamp(2.55rem, 6.2vw, 5.15rem);
+  font-size: clamp(2.25rem, 4.4vw, 3.95rem);
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  max-width: 14ch;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  max-width: 15ch;
 }
 
 h2 {
@@ -935,11 +940,16 @@ body.dark .bundle-btn {
   }
 
   .header-inner {
-    min-height: 68px;
+    min-height: 64px;
+    gap: 10px;
+  }
+
+  .header-cta {
+    display: none;
   }
 
   h1 {
-    max-width: 12ch;
+    max-width: 13ch;
   }
 }
 
