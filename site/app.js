@@ -31,7 +31,7 @@
       navChecks: 'Features',
       navDownloads: 'Downloads',
       navCta: 'Download',
-      heroTitle: 'Inspect any PC before you buy',
+      heroTitle: 'Check any PC before buying',
       heroLead: 'CheckState runs straight from a USB drive on Windows, Linux, and macOS. It scores battery wear, drive SMART health, enterprise locks, and launches portable stress tools in one window.',
       heroPrimary: 'Download Full Bundle',
       heroSecondary: 'View on GitHub',
@@ -113,7 +113,7 @@
       navChecks: 'Функції',
       navDownloads: 'Завантажити',
       navCta: 'Завантажити',
-      heroTitle: 'Перевірте будь-який ПК до покупки',
+      heroTitle: 'Перевір ПК до покупки',
       heroLead: 'CheckState запускається прямо з флешки на Windows, Linux і macOS. Оцінює знос батареї, SMART диска, корпоративні прив’язки та запускає портативні утиліти в одному вікні.',
       heroPrimary: 'Повний архів із утилітами',
       heroSecondary: 'Відкрити GitHub',
@@ -195,7 +195,7 @@
       navChecks: 'Функции',
       navDownloads: 'Скачать',
       navCta: 'Скачать',
-      heroTitle: 'Проверьте любой ПК перед покупкой',
+      heroTitle: 'Проверь ПК до покупки',
       heroLead: 'CheckState запускается прямо с флешки на Windows, Linux и macOS. Оценивает износ батареи, SMART диска, корпоративные привязки и запускает портативные утилиты в одном окне.',
       heroPrimary: 'Полный архив с утилитами',
       heroSecondary: 'Открыть GitHub',
@@ -377,8 +377,17 @@
     setTheme(!document.body.classList.contains('dark'));
   });
 
-  // Staggered scroll reveals
+  // Staggered scroll reveals (also reveals elements above viewport on jump)
   const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  function revealVisible() {
+    const cutoff = window.innerHeight + 40;
+    revealEls.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      if (el.getBoundingClientRect().top <= cutoff) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -387,11 +396,14 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
     revealEls.forEach((el, i) => {
-      el.style.transitionDelay = `${(i % 4) * 55}ms`;
+      el.style.transitionDelay = `${(i % 4) * 50}ms`;
       io.observe(el);
     });
+    window.addEventListener('scroll', revealVisible, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisible, 60));
+    revealVisible();
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
