@@ -295,6 +295,58 @@
       </div>
     </section>
 
+    <section id="first-run" class="section wrap">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="frTitle">First launch on Windows</h2>
+        <p class="section-intro" data-i18n="frLead">CheckState is free and open-source without a paid code-signing certificate. Windows shows a standard SmartScreen notice for any new unsigned app; that is completely normal.</p>
+      </div>
+
+      <div class="smartscreen-grid">
+        <article class="ss-card" data-reveal>
+          <div class="ss-dialog" data-ui aria-label="Windows SmartScreen first window">
+            <div class="ss-close" aria-hidden="true">×</div>
+            <div class="ss-heading" data-i18n="ssHeading">Windows protected your PC</div>
+            <p class="ss-body" data-i18n="ssBody">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <div class="ss-link-row">
+              <span class="ss-more ss-focus" data-i18n="ssMore">More info</span>
+            </div>
+            <div class="ss-actions">
+              <span class="ss-btn" data-i18n="ssDontRun">Don’t run</span>
+            </div>
+          </div>
+          <div class="ss-caption">
+            <h3 data-i18n="frStep1T">Open the details</h3>
+            <p data-i18n="frStep1D">If you downloaded the ZIP archive, extract it first. Run CheckState.exe, and when this window appears, click the highlighted «More info» link.</p>
+          </div>
+        </article>
+
+        <article class="ss-card" data-reveal>
+          <div class="ss-dialog" data-ui aria-label="Windows SmartScreen second window">
+            <div class="ss-close" aria-hidden="true">×</div>
+            <div class="ss-heading" data-i18n="ssHeading">Windows protected your PC</div>
+            <p class="ss-body" data-i18n="ssBody">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <div class="ss-meta">
+              <div><span data-i18n="ssAppLbl">App:</span> <strong>CheckState.exe</strong></div>
+              <div><span data-i18n="ssPubLbl">Publisher:</span> <span data-i18n="ssUnknown">Unknown publisher</span></div>
+            </div>
+            <div class="ss-actions">
+              <span class="ss-btn ss-focus" data-i18n="ssRunAnyway">Run anyway</span>
+              <span class="ss-btn" data-i18n="ssDontRun">Don’t run</span>
+            </div>
+          </div>
+          <div class="ss-caption">
+            <h3 data-i18n="frStep2T">Confirm launch</h3>
+            <p data-i18n="frStep2D">Click the highlighted «Run anyway» button. Windows remembers your choice for this file, so this notice will not keep coming back.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="trust-strip" data-reveal>
+        <p data-i18n="frTrust">Why is this safe? CheckState works strictly read-only, never installs background services, and never modifies system files. You can inspect every line of source code yourself.</p>
+        <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState" target="_blank" rel="noreferrer" data-i18n="frTrustBtn">Inspect source on GitHub</a>
+      </div>
+    </section>
+
     <section id="faq" class="section wrap">
       <div class="section-head" data-reveal>
         <h2 data-i18n="faqTitle">Common questions</h2>

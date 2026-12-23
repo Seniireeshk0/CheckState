@@ -796,6 +796,146 @@ body.dark .bundle-btn {
   white-space: nowrap;
 }
 
+/* First Launch & Windows SmartScreen Guide */
+.smartscreen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ss-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: clamp(20px, 2.8vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ss-dialog {
+  position: relative;
+  background: #4b1d8c;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 28px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 292px;
+}
+
+.ss-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 36px;
+  background: #ffffff;
+  color: #211e32;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  border-top-right-radius: 10px;
+}
+
+.ss-heading {
+  font-size: clamp(1.22rem, 1.9vw, 1.48rem);
+  font-weight: 600;
+  line-height: 1.22;
+  max-width: 19ch;
+  padding-right: 30px;
+}
+
+.ss-body {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: #ece6f8;
+}
+
+.ss-link-row {
+  margin-top: 14px;
+}
+
+.ss-more {
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 10px;
+  margin-left: -10px;
+  border-radius: 8px;
+}
+
+.ss-meta {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  color: #f4f0ff;
+}
+
+.ss-meta strong {
+  font-weight: 700;
+}
+
+.ss-actions {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ss-btn {
+  background: #ffffff;
+  color: #181424;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.ss-focus {
+  outline: 3px solid #85e3c1;
+  outline-offset: 3px;
+}
+
+.ss-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ss-caption p {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  line-height: 1.58;
+}
+
+.trust-strip {
+  margin-top: 18px;
+  background: var(--surface-tonal);
+  border-radius: var(--radius-card);
+  padding: clamp(20px, 2.8vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.trust-strip p {
+  font-size: 1rem;
+  color: var(--ink);
+  max-width: 68ch;
+  line-height: 1.55;
+}
+
 /* FAQ */
 .faq-list {
   display: flex;
@@ -932,6 +1072,7 @@ body.dark .bundle-btn {
   .sim-panel,
   .checks-grid,
   .check-row.wide,
+  .smartscreen-grid,
   .bundle-panel {
     grid-template-columns: 1fr;
   }
