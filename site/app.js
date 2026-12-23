@@ -108,6 +108,9 @@
       frStep2D: 'Click the highlighted «Run anyway» button. Windows remembers your choice for this file, so this notice will not keep coming back.',
       frTrust: 'Why is this safe? CheckState works strictly read-only, never installs background services, and never modifies system files. You can inspect every line of source code yourself.',
       frTrustBtn: 'Inspect source on GitHub',
+      dlModalTitle: 'Download started: first launch on Windows',
+      dlModalSub: 'Windows shows SmartScreen for any free open-source .exe without a paid certificate. It is completely safe and read-only.',
+      dlModalOk: 'Got it',
       faqTitle: 'Common questions',
       faqLead: 'Key details to keep in mind before testing a used laptop or desktop.',
       q1: 'Why does CheckState ask for administrator rights?',
@@ -206,6 +209,9 @@
       frStep2D: 'Далі натисніть підсвічену кнопку «Виконати в будь-якому разі». Windows запам’ятає вибір для цього файлу й більше не турбуватиме.',
       frTrust: 'Чому це безпечно? CheckState працює лише на читання, не встановлює фонових служб і нічого не змінює в системі. Весь вихідний код відкритий на GitHub.',
       frTrustBtn: 'Переглянути код на GitHub',
+      dlModalTitle: 'Завантаження почалося: перший запуск на Windows',
+      dlModalSub: 'Windows показує SmartScreen для будь-якого нового безкоштовного .exe без платного сертифіката. Це безпечно, програма працює лише на читання.',
+      dlModalOk: 'Зрозуміло',
       faqTitle: 'Часті запитання',
       faqLead: 'Корисні деталі перед перевіркою вживаного ноутбука або ПК.',
       q1: 'Навіщо CheckState запитує права адміністратора?',
@@ -304,6 +310,9 @@
       frStep2D: 'Затем нажмите подсвеченную кнопку «Выполнить в любом случае». Windows запомнит ваш выбор для этого файла, и окно больше не появится.',
       frTrust: 'Почему это безопасно? CheckState работает строго на чтение, не ставит фоновых служб и ничего не меняет в системе. Весь исходный код открыт на GitHub.',
       frTrustBtn: 'Посмотреть код на GitHub',
+      dlModalTitle: 'Загрузка началась: первый запуск на Windows',
+      dlModalSub: 'Windows показывает SmartScreen для любого нового бесплатного .exe без платного сертификата. Это безопасно, программа работает строго на чтение.',
+      dlModalOk: 'Понятно',
       faqTitle: 'Частые вопросы',
       faqLead: 'Важные детали перед проверкой б/у ноутбука или ПК.',
       q1: 'Зачем CheckState просит права администратора?',
@@ -404,7 +413,24 @@
   document.getElementById('langBtn').addEventListener('click', () => {
     lang = langs[(langs.indexOf(lang) + 1) % langs.length];
     localStorage.setItem('cs-site-lang', lang);
-    applyLang();
+    // Post-download Windows SmartScreen guide modal
+  const dlModal = document.getElementById('downloadModal');
+  if (dlModal && typeof dlModal.showModal === 'function') {
+    document.querySelectorAll('a[data-win-download]').forEach((link) => {
+      link.addEventListener('click', () => {
+        setTimeout(() => {
+          if (!dlModal.open) dlModal.showModal();
+        }, 120);
+      });
+    });
+    document.getElementById('dlModalClose')?.addEventListener('click', () => dlModal.close());
+    document.getElementById('dlModalOk')?.addEventListener('click', () => dlModal.close());
+    dlModal.addEventListener('click', (e) => {
+      if (e.target === dlModal) dlModal.close();
+    });
+  }
+
+  applyLang();
   });
 
   // Theme toggle
@@ -454,6 +480,23 @@
     revealVisible();
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Post-download Windows SmartScreen guide modal
+  const dlModal = document.getElementById('downloadModal');
+  if (dlModal && typeof dlModal.showModal === 'function') {
+    document.querySelectorAll('a[data-win-download]').forEach((link) => {
+      link.addEventListener('click', () => {
+        setTimeout(() => {
+          if (!dlModal.open) dlModal.showModal();
+        }, 120);
+      });
+    });
+    document.getElementById('dlModalClose')?.addEventListener('click', () => dlModal.close());
+    document.getElementById('dlModalOk')?.addEventListener('click', () => dlModal.close());
+    dlModal.addEventListener('click', (e) => {
+      if (e.target === dlModal) dlModal.close();
+    });
   }
 
   applyLang();

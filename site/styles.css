@@ -315,6 +315,10 @@ h3 {
   padding-top: var(--section-gap);
 }
 
+section[id] {
+  scroll-margin-top: 88px;
+}
+
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -934,6 +938,72 @@ body.dark .bundle-btn {
   color: var(--ink);
   max-width: 68ch;
   line-height: 1.55;
+}
+
+/* Post-download SmartScreen modal */
+dialog.dl-modal {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  width: min(calc(100% - 28px), 940px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(18, 17, 23, 0.48); /* taste-skill-ignore */
+}
+
+dialog.dl-modal::backdrop {
+  background: rgba(18, 17, 23, 0.72);
+}
+
+.dl-modal-inner {
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dl-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dl-modal-title {
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: none;
+}
+
+.dl-modal-sub {
+  margin-top: 8px;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  max-width: 64ch;
+}
+
+#dlModalClose {
+  font-size: 1.4rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ss-card-modal {
+  padding: clamp(16px, 2.2vw, 22px);
+  gap: 16px;
+}
+
+.dl-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 /* FAQ */

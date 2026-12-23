@@ -56,7 +56,7 @@
           <h1 data-i18n="heroTitle">Check any PC before buying</h1>
           <p class="lead" data-i18n="heroLead">CheckState runs straight from a USB drive on Windows, Linux, and macOS. It scores battery wear, drive SMART health, enterprise locks, and launches portable stress tools in one window.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip" data-i18n="heroPrimary">Download Full Bundle</a>
+            <a class="btn btn-primary btn-lg" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip" data-win-download="1" data-i18n="heroPrimary">Download Full Bundle</a>
             <a class="btn btn-surface btn-lg" href="https://github.com/Seniireeshk0/CheckState" target="_blank" rel="noreferrer" data-i18n="heroSecondary">View on GitHub</a>
           </div>
           <p class="hero-meta" data-i18n="heroMeta">v2.1.0 · Full Bundle 111.18 MB · English, Ukrainian, Russian</p>
@@ -251,7 +251,7 @@
           <p class="bundle-contents" data-i18n="bundleFiles">CheckState-Full-Bundle.zip · English, Ukrainian, and Russian built in</p>
         </div>
         <div class="bundle-action">
-          <a class="btn bundle-btn btn-lg" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip" data-i18n="bundleBtn">Download ZIP</a>
+          <a class="btn bundle-btn btn-lg" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip" data-win-download="1" data-i18n="bundleBtn">Download ZIP</a>
           <span class="bundle-size">111.18 MB · GitHub Releases</span>
         </div>
       </div>
@@ -263,7 +263,7 @@
             <p data-i18n="dlWin64D">Standalone CheckState.exe for 64-bit Windows 10 and 11.</p>
           </div>
           <span class="dl-size">10.87 MB</span>
-          <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState.exe" data-i18n="dlAction">Download</a>
+          <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState.exe" data-win-download="1" data-i18n="dlAction">Download</a>
         </div>
 
         <div class="dl-row" data-reveal>
@@ -272,7 +272,7 @@
             <p data-i18n="dlWin86D">Standalone CheckState-x86.exe for older 32-bit Windows systems.</p>
           </div>
           <span class="dl-size">9.44 MB</span>
-          <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-x86.exe" data-i18n="dlAction">Download</a>
+          <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-x86.exe" data-win-download="1" data-i18n="dlAction">Download</a>
         </div>
 
         <div class="dl-row" data-reveal>
@@ -400,6 +400,63 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="downloadModal" class="dl-modal" aria-labelledby="dlModalTitle">
+    <div class="dl-modal-inner">
+      <div class="dl-modal-head">
+        <div>
+          <h2 id="dlModalTitle" class="dl-modal-title" data-i18n="dlModalTitle">Download started: first launch on Windows</h2>
+          <p class="dl-modal-sub" data-i18n="dlModalSub">Windows shows SmartScreen for any free open-source .exe without a paid certificate. It is completely safe and read-only.</p>
+        </div>
+        <button id="dlModalClose" class="btn btn-tonal btn-icon" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="smartscreen-grid">
+        <article class="ss-card ss-card-modal">
+          <div class="ss-dialog" data-ui aria-label="Windows SmartScreen first window">
+            <div class="ss-close" aria-hidden="true">×</div>
+            <div class="ss-heading" data-i18n="ssHeading">Windows protected your PC</div>
+            <p class="ss-body" data-i18n="ssBody">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <div class="ss-link-row">
+              <span class="ss-more ss-focus" data-i18n="ssMore">More info</span>
+            </div>
+            <div class="ss-actions">
+              <span class="ss-btn" data-i18n="ssDontRun">Don’t run</span>
+            </div>
+          </div>
+          <div class="ss-caption">
+            <h3 data-i18n="frStep1T">Open the details</h3>
+            <p data-i18n="frStep1D">If you downloaded the ZIP archive, extract it first. Run CheckState.exe, and when this window appears, click the highlighted «More info» link.</p>
+          </div>
+        </article>
+
+        <article class="ss-card ss-card-modal">
+          <div class="ss-dialog" data-ui aria-label="Windows SmartScreen second window">
+            <div class="ss-close" aria-hidden="true">×</div>
+            <div class="ss-heading" data-i18n="ssHeading">Windows protected your PC</div>
+            <p class="ss-body" data-i18n="ssBody">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <div class="ss-meta">
+              <div><span data-i18n="ssAppLbl">App:</span> <strong>CheckState.exe</strong></div>
+              <div><span data-i18n="ssPubLbl">Publisher:</span> <span data-i18n="ssUnknown">Unknown publisher</span></div>
+            </div>
+            <div class="ss-actions">
+              <span class="ss-btn ss-focus" data-i18n="ssRunAnyway">Run anyway</span>
+              <span class="ss-btn" data-i18n="ssDontRun">Don’t run</span>
+            </div>
+          </div>
+          <div class="ss-caption">
+            <h3 data-i18n="frStep2T">Confirm launch</h3>
+            <p data-i18n="frStep2D">Click the highlighted «Run anyway» button. Windows remembers your choice for this file, so this notice will not keep coming back.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="dl-modal-foot">
+        <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState" target="_blank" rel="noreferrer" data-i18n="frTrustBtn">Inspect source on GitHub</a>
+        <button id="dlModalOk" class="btn btn-primary" type="button" data-i18n="dlModalOk">Got it</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
