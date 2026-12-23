@@ -27,8 +27,8 @@
   --morph-ease: cubic-bezier(0.2, 0.9, 0.3, 1.08);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --container: 1240px;
-  --gutter: clamp(18px, 4vw, 40px);
+  --container: 1640px;
+  --gutter: clamp(18px, 3vw, 48px);
   --section-gap: clamp(72px, 10vw, 136px);
   --font: "Manrope", "Noto Sans", system-ui, -apple-system, sans-serif;
 }
@@ -328,15 +328,15 @@ h1, h2, h3, p {
 }
 
 h1 {
-  font-size: clamp(2.25rem, 4.4vw, 3.95rem);
+  font-size: clamp(2.35rem, 4.2vw, 4.5rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.038em;
-  max-width: 15ch;
+  max-width: 16ch;
 }
 
 h2 {
-  font-size: clamp(1.95rem, 4.1vw, 3.2rem);
+  font-size: clamp(2rem, 3.6vw, 3.45rem);
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.032em;
@@ -354,14 +354,14 @@ h3 {
   font-size: clamp(1.06rem, 1.4vw, 1.22rem);
   line-height: 1.58;
   color: var(--ink);
-  max-width: 54ch;
+  max-width: 60ch;
 }
 
 .section-intro {
   font-size: 1.05rem;
   line-height: 1.6;
   color: var(--ink-muted);
-  max-width: 56ch;
+  max-width: 60ch;
 }
 
 .section {
@@ -390,7 +390,7 @@ section[id] {
   border-radius: var(--radius-lg);
   padding: clamp(28px, 5vw, 60px);
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(28px, 4vw, 56px);
   align-items: center;
 }
@@ -998,7 +998,7 @@ dialog.dl-modal {
   background: var(--bg);
   color: var(--ink);
   border-radius: var(--radius-lg);
-  width: min(calc(100% - 28px), 940px);
+  width: min(calc(100% - 28px), 1080px);
   max-height: calc(100dvh - 36px);
   overflow-y: auto;
   box-shadow: 0 24px 64px rgba(18, 17, 23, 0.48); /* taste-skill-ignore */
