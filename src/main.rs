@@ -61,33 +61,58 @@ fn run(software: bool, gl: bool) -> eframe::Result<()> {
 }
 #[cfg(windows)]
 fn app_icon() -> egui::IconData {
-    let mut rgba = Vec::new();
+    let mut rgba = Vec::with_capacity(64 * 64 * 4);
+    let points = [
+        (-10.6_f32, 1.2_f32),
+        (-5.0, 1.2),
+        (-1.8, 7.0),
+        (8.6, -7.0),
+    ]
+    .map(|(x, y)| egui::vec2(x, y));
+    let arc_r = 17.4_f32;
+    let arc_half_gap = 42_f32.to_radians();
+    let dot_c = egui::vec2(11.5, -8.2);
     for y in 0..64 {
         for x in 0..64 {
             let v = egui::vec2(x as f32 - 31.5, y as f32 - 31.5);
-            let edge = 30. + 1.3 * (v.angle() * 12.).cos();
-            let points = [
-                (-22., 0.),
-                (-12., 0.),
-                (-6., -15.),
-                (3., 14.),
-                (10., -5.),
-                (14., 0.),
-                (22., 0.),
-            ]
-            .map(|(x, y)| egui::vec2(x, y));
-            let white = points.windows(2).any(|ab| {
-                let d = ab[1] - ab[0];
-                let a = v - ab[0];
-                (a - d * (a.dot(d) / d.length_sq()).clamp(0., 1.)).length() < 2.3
-            });
-            rgba.extend_from_slice(if white {
-                &[255, 255, 255, 255]
-            } else if v.length() < edge {
-                &[91, 64, 198, 255]
+            let a = v.angle();
+            let edge = 28.05 + 1.95 * (a * 8.).cos();
+            let badge_alpha = (edge + 0.6 - v.length()).clamp(0., 1.);
+
+            let seg_d = points
+                .windows(2)
+                .map(|ab| {
+                    let d = ab[1] - ab[0];
+                    let ap = v - ab[0];
+                    (ap - d * (ap.dot(d) / d.length_sq()).clamp(0., 1.)).length()
+                })
+                .fold(f32::INFINITY, f32::min);
+            let in_c_arc = a.abs() >= arc_half_gap;
+            let arc_d = if in_c_arc {
+                (v.length() - arc_r).abs()
             } else {
-                &[0, 0, 0, 0]
-            });
+                let p1 = egui::Vec2::angled(arc_half_gap) * arc_r;
+                let p2 = egui::Vec2::angled(-arc_half_gap) * arc_r;
+                (v - p1).length().min((v - p2).length())
+            };
+            let white_cov = (2.1 - seg_d.min(arc_d)).clamp(0., 1.);
+            let dot_cov = (3.8 - (v - dot_c).length()).clamp(0., 1.);
+
+            let mut r = 91.0_f32;
+            let mut g = 64.0_f32;
+            let mut b = 198.0_f32;
+            r = r + (255. - r) * white_cov;
+            g = g + (255. - g) * white_cov;
+            b = b + (255. - b) * white_cov;
+            r = r + (133. - r) * dot_cov;
+            g = g + (227. - g) * dot_cov;
+            b = b + (193. - b) * dot_cov;
+            rgba.extend_from_slice(&[
+                r.round() as u8,
+                g.round() as u8,
+                b.round() as u8,
+                (badge_alpha * 255.).round() as u8,
+            ]);
         }
     }
     egui::IconData {

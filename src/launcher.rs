@@ -1,5 +1,5 @@
 use crate::{
-    art::{icon, mix, tablet},
+    art::{brand_logo, icon, mix, tablet},
     i18n,
     i18n::t as tr,
     model::Device,
@@ -304,14 +304,31 @@ impl Menu {
         let head = row(ui, 48.);
         let p = ui.painter().clone();
         let logo = head.left_center() + vec2(22., 0.);
-        p.rect_filled(Rect::from_center_size(logo, Vec2::splat(44.)), 15, t.accent);
-        icon(&p, logo, 11, t.on);
+        brand_logo(
+            &p,
+            logo,
+            23.,
+            t.accent,
+            t.on,
+            if *dark {
+                crate::art::rgb(0x10644c)
+            } else {
+                crate::art::rgb(0x85e3c1)
+            },
+        );
         p.text(
-            logo + vec2(34., 0.),
+            logo + vec2(34., -7.),
             Align2::LEFT_CENTER,
             "CheckState",
-            bold(if width < 345. { 17. } else { 21. }),
+            bold(if width < 345. { 17. } else { 20.5 }),
             t.ink,
+        );
+        p.text(
+            logo + vec2(34., 11.),
+            Align2::LEFT_CENTER,
+            "by Sen1ireeshk0",
+            normal(11.5),
+            t.sub,
         );
         let button =
             |dx| Rect::from_center_size(head.right_center() - vec2(dx, 0.), Vec2::splat(44.));

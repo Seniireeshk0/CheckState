@@ -9,6 +9,7 @@
   --ink-muted: #555066;
   --accent: #5b40c6;
   --on-accent: #ffffff;
+  --logo-dot: #85e3c1;
 
   --ok-ink: #10644c;
   --ok-bg: #d9f6e9;
@@ -40,6 +41,7 @@ body.dark {
   --ink-muted: #c3bfd2;
   --accent: #c9bcff;
   --on-accent: #321976;
+  --logo-dot: #10644c;
 
   --ok-ink: #85e3c1;
   --ok-bg: #163e35;
@@ -138,19 +140,36 @@ button {
 }
 
 .brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  background: var(--accent);
-  color: var(--on-accent);
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  transition: border-radius 0.32s var(--spring-expressive), transform 0.32s var(--spring-expressive);
+  flex-shrink: 0;
+  transition: transform 0.34s var(--spring-expressive);
 }
 
 .brand:hover .brand-mark {
-  border-radius: 20px;
-  transform: scale(1.06);
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.02;
+}
+
+.brand-text strong {
+  font-size: 1.16rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.brand-text small {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  letter-spacing: 0.005em;
 }
 
 .nav-links {
@@ -855,6 +874,13 @@ body.dark .bundle-btn {
   color: var(--accent);
 }
 
+.footer-wordmark-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
 .footer-wordmark {
   font-size: clamp(3.4rem, 13.5vw, 11.5rem);
   font-weight: 800;
@@ -863,6 +889,14 @@ body.dark .bundle-btn {
   color: var(--accent);
   user-select: none;
   white-space: nowrap;
+}
+
+.footer-by {
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: -0.015em;
+  padding-left: 6px;
 }
 
 .footer-bottom {

@@ -3,7 +3,7 @@ use std::{fmt::Write, io, path::PathBuf};
 pub fn render(cards: &[Card], manual: &[bool; 4], device: &Device) -> String {
     let verdict = evaluate(cards);
     let mut out = format!(
-        "\u{feff}CHECKSTATE\n{}\n\n",
+        "\u{feff}CHECKSTATE by Sen1ireeshk0\n{}\n\n",
         t(
             "Звіт про перевірку перед покупкою",
             "Отчёт о проверке перед покупкой",

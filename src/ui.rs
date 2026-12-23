@@ -307,8 +307,18 @@ impl App {
         let thin = r.width() < 735.;
         let c = r.left_top() + vec2(21., 23.);
         let p = ui.painter();
-        p.rect_filled(Rect::from_center_size(c, Vec2::splat(42.)), 15, t.accent);
-        icon(p, c, 11, t.on);
+        brand_logo(
+            p,
+            c,
+            22.,
+            t.accent,
+            t.on,
+            if self.dark {
+                rgb(0x10644c)
+            } else {
+                rgb(0x85e3c1)
+            },
+        );
         let area = Rect::from_min_size(
             r.min,
             vec2(if thin { r.width() } else { r.width() - 455. }, 46.),
@@ -811,9 +821,9 @@ impl App {
             r.center(),
             Align2::CENTER_CENTER,
             tr(
-                "Noto Sans  ·  Ліцензія шрифту",
-                "Noto Sans  ·  Лицензия шрифта",
-                "Noto Sans  ·  Font license",
+                "CheckState by Sen1ireeshk0  ·  Noto Sans  ·  Ліцензія шрифту",
+                "CheckState by Sen1ireeshk0  ·  Noto Sans  ·  Лицензия шрифта",
+                "CheckState by Sen1ireeshk0  ·  Noto Sans  ·  Font license",
             ),
             normal(12.),
             t.sub,

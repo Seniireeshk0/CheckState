@@ -1,6 +1,9 @@
 <div align="center">
 
+<img src="site/assets/logo.svg" width="84" height="84" alt="CheckState logo">
+
 # CheckState
+<sub>by Sen1ireeshk0</sub>
 
 **Portable pre-purchase hardware diagnostic & USB utility launcher for Windows, Linux, and macOS.**
 
@@ -40,9 +43,9 @@ Grab the latest builds from [GitHub Releases (`v2.1.0`)](https://github.com/Seni
 
 | Package | Size | Description |
 | --- | ---: | --- |
-| **[CheckState-Full-Bundle.zip](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip)** | **100.29 MB** | **Recommended for USB drives.** Includes `CheckState.exe` (x64), `CheckState-x86.exe` (x86), and portable `Tools/` (CrystalDiskInfo, FurMark + GPU-Z, CPU-Z, HWMonitor). |
-| [CheckState.exe](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState.exe) | 10.81 MB | Standalone Windows 10/11 (64-bit) executable. |
-| [CheckState-x86.exe](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-x86.exe) | 9.39 MB | Standalone Windows 10/11 (32-bit) executable. |
+| **[CheckState-Full-Bundle.zip](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip)** | **100.30 MB** | **Recommended for USB drives.** Includes `CheckState.exe` (x64), `CheckState-x86.exe` (x86), and portable `Tools/` (CrystalDiskInfo, FurMark + GPU-Z, CPU-Z, HWMonitor). |
+| [CheckState.exe](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState.exe) | 10.82 MB | Standalone Windows 10/11 (64-bit) executable. |
+| [CheckState-x86.exe](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-x86.exe) | 9.40 MB | Standalone Windows 10/11 (32-bit) executable. |
 | [CheckState-Linux.zip](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Linux.zip) | 5.27 MB | Linux x64 and ARM64 binaries (executable permissions preserved). |
 | [CheckState-macOS.zip](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-macOS.zip) | 5.58 MB | macOS Intel and Apple Silicon binaries (*unsigned build*). |
 

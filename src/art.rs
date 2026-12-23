@@ -26,6 +26,45 @@ pub fn flower(p: &Painter, center: Pos2, r: f32, color: Color32, phase: f32) {
     }
     p.add(m);
 }
+pub fn brand_logo(p: &Painter, c: Pos2, r: f32, fill: Color32, fg: Color32, dot: Color32) {
+    let mut m = Mesh::default();
+    m.colored_vertex(c, fill);
+    for i in 0..=160 {
+        let a = TAU * i as f32 / 160.;
+        let dir = Vec2::angled(a);
+        let edge = c + dir * r * (0.935 + 0.065 * (8. * a).cos());
+        m.colored_vertex(edge, fill);
+        m.colored_vertex(edge + dir, Color32::TRANSPARENT);
+        if i > 0 {
+            let n = i * 2 + 1;
+            m.add_triangle(0, n - 2, n);
+            m.add_triangle(n - 2, n - 1, n);
+            m.add_triangle(n, n - 1, n + 1);
+        }
+    }
+    p.add(m);
+    // Open geometric "C" diagnostic arc (42°..318°)
+    let a1 = 42_f32.to_radians();
+    let a2 = 318_f32.to_radians();
+    let arc_pts: Vec<Pos2> = (0..=40)
+        .map(|i| {
+            let a = a1 + (a2 - a1) * (i as f32 / 40.);
+            c + Vec2::angled(a) * (r * 0.58)
+        })
+        .collect();
+    p.add(Shape::line(arc_pts, Stroke::new(r * 0.12, fg)));
+    // Pulse-to-checkmark stroke sweeping upward
+    let check_pts = [
+        (-0.353, 0.04),
+        (-0.167, 0.04),
+        (-0.06, 0.233),
+        (0.287, -0.233),
+    ]
+    .map(|(x, y)| c + vec2(x * r, y * r));
+    p.add(Shape::line(check_pts.to_vec(), Stroke::new(r * 0.13, fg)));
+    // Mint verified status dot at checkmark tip
+    p.circle_filled(c + vec2(0.383 * r, -0.273 * r), r * 0.12, dot);
+}
 pub fn icon(p: &Painter, c: Pos2, id: usize, col: Color32) {
     let at = |x, y| c + vec2(x, y);
     let s = Stroke::new(1.8_f32, col);
