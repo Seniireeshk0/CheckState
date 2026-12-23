@@ -33,86 +33,299 @@ struct Tool {
     icon: usize,
     path: Option<PathBuf>,
 }
+fn is_x64_os() -> bool {
+    cfg!(target_pointer_width = "64") || std::env::var_os("PROCESSOR_ARCHITEW6432").is_some()
+}
+
+fn tool_rank(index: usize, lower_name: &str, is64: bool) -> u8 {
+    match index {
+        0 => match lower_name {
+            "diskinfo64.exe" if is64 => 2,
+            "diskinfo64a.exe" if is64 => 2,
+            "diskinfo32.exe" if !is64 => 2,
+            "diskinfo32.exe" | "diskinfo64.exe" | "diskinfo.exe" => 1,
+            _ => 0,
+        },
+        1 => match lower_name {
+            "furmark_gui.exe" => 2,
+            "furmark.exe" => 1,
+            _ => 0,
+        },
+        2 => match lower_name {
+            "cpuz_x64.exe" if is64 => 2,
+            "cpuz_x32.exe" if !is64 => 2,
+            "cpuz_x64.exe" | "cpuz_x32.exe" | "cpuz.exe" => 1,
+            _ => 0,
+        },
+        3 => match lower_name {
+            "hwmonitor_x64.exe" if is64 => 2,
+            "hwmonitor_x32.exe" if !is64 => 2,
+            "hwmonitor_x64.exe" | "hwmonitor_x32.exe" | "hwmonitor.exe" => 1,
+            _ => 0,
+        },
+        4 => {
+            if lower_name == "gpuz.exe" || lower_name == "gpu-z.exe" {
+                2
+            } else if lower_name.starts_with("gpu-z.") && lower_name.ends_with(".exe") {
+                1
+            } else {
+                0
+            }
+        }
+        5 => u8::from(lower_name == "aida64.exe") * 2,
+        _ => 0,
+    }
+}
+
+fn should_skip_dir(name: &str) -> bool {
+    matches!(
+        name.to_ascii_lowercase().as_str(),
+        "windows"
+            | "$recycle.bin"
+            | "system volume information"
+            | "programdata"
+            | "recovery"
+            | "perflogs"
+            | "msocache"
+            | "node_modules"
+            | ".git"
+            | "target"
+            | "appdata"
+            | "windowsapps"
+            | "winsxs"
+    )
+}
+
+fn scan_tree(
+    dir: &Path,
+    depth: usize,
+    is64: bool,
+    found: &mut [Option<(u8, PathBuf)>],
+    on_update: &mut impl FnMut(&[Option<(u8, PathBuf)>]),
+) {
+    if found.iter().all(|f| f.as_ref().is_some_and(|(r, _)| *r >= 2)) {
+        return;
+    }
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    let mut subdirs = Vec::new();
+    for entry in entries.flatten() {
+        let Ok(ft) = entry.file_type() else { continue };
+        if ft.is_symlink() {
+            continue;
+        }
+        let name = entry.file_name();
+        let name_str = name.to_string_lossy();
+        if ft.is_file() {
+            let lower = name_str.to_ascii_lowercase();
+            if !lower.ends_with(".exe") {
+                continue;
+            }
+            let mut changed = false;
+            for (idx, slot) in found.iter_mut().enumerate() {
+                let rank = tool_rank(idx, &lower, is64);
+                if rank == 0 {
+                    continue;
+                }
+                let better = slot.as_ref().is_none_or(|(prev, _)| rank > *prev);
+                if better {
+                    *slot = Some((rank, entry.path()));
+                    changed = true;
+                }
+            }
+            if changed {
+                on_update(found);
+                if found.iter().all(|f| f.as_ref().is_some_and(|(r, _)| *r >= 2)) {
+                    return;
+                }
+            }
+        } else if ft.is_dir() && depth > 0 && !should_skip_dir(&name_str) {
+            subdirs.push(entry.path());
+        }
+    }
+    for sub in subdirs {
+        scan_tree(&sub, depth - 1, is64, found, on_update);
+        if found.iter().all(|f| f.as_ref().is_some_and(|(r, _)| *r >= 2)) {
+            return;
+        }
+    }
+}
+
 fn find_tools(dir: &Path) -> Vec<Tool> {
-    let is64 =
-        cfg!(target_pointer_width = "64") || std::env::var_os("PROCESSOR_ARCHITEW6432").is_some();
+    let is64 = is_x64_os();
     let bits = if is64 { "64" } else { "32" };
     let fur = format!("Tools/FurMark/FurMark_win{bits}");
-    let mut tools = vec![];
-    let mut add = |name, info: fn() -> &'static str, icon, relative: String, download| {
-        let file = dir.join(relative);
-        tools.push(Tool {
+    let specs: [(
+        &'static str,
+        fn() -> &'static str,
+        usize,
+        &'static str,
+        Vec<String>,
+    ); 6] = [
+        (
+            "CrystalDiskInfo",
+            || tr("SMART і ресурс диска", "SMART и ресурс диска", "SMART & drive health"),
+            1,
+            "https://crystalmark.info/en/download/",
+            vec![format!("Tools/CrystalDiskInfo/DiskInfo{bits}.exe")],
+        ),
+        (
+            "FurMark",
+            || tr("Стрес-тест відеокарти", "Стресс-тест видеокарты", "GPU stress test"),
+            4,
+            "https://geeks3d.com/furmark/downloads/",
+            vec![format!("{fur}/FurMark_GUI.exe")],
+        ),
+        (
+            "CPU-Z",
+            || tr("Процесор, плата й пам’ять", "Процессор, плата и память", "CPU, board & memory"),
+            2,
+            "https://www.cpuid.com/softwares/cpu-z.html",
+            vec![format!("Tools/CPU-Z/cpuz_x{bits}.exe")],
+        ),
+        (
+            "HWMonitor",
+            || tr("Температури й напруга", "Температуры и напряжения", "Temperatures & voltages"),
+            11,
+            "https://www.cpuid.com/softwares/hwmonitor.html",
+            vec![format!("Tools/HWMonitor/HWMonitor_x{bits}.exe")],
+        ),
+        (
+            "GPU-Z",
+            || tr("Відеокарта й датчики", "Видеокарта и датчики", "GPU specs & sensors"),
+            2,
+            "https://www.techpowerup.com/download/techpowerup-gpu-z/",
+            vec![format!("{fur}/gpuz/gpuz.exe")],
+        ),
+        (
+            "AIDA64",
+            || tr("Обладнання й стабільність", "Оборудование и стабильность", "System & stability"),
+            5,
+            "https://www.aida64.com/downloads",
+            vec![
+                "Tools/AIDA64/aida64.exe".into(),
+                "AIDA64/aida64.exe".into(),
+                "aida64.exe".into(),
+            ],
+        ),
+    ];
+
+    let mut found: Vec<Option<(u8, PathBuf)>> = specs
+        .iter()
+        .map(|(_, _, _, _, rels)| {
+            rels.iter()
+                .map(|r| dir.join(r))
+                .find(|p| p.is_file())
+                .map(|p| (2, p))
+        })
+        .collect();
+
+    // Stage 1: fast recursive scan inside the app directory (finds tools unpacked into nested subfolders)
+    if found.iter().any(|f| f.is_none()) {
+        scan_tree(dir, 4, is64, &mut found, &mut |_| {});
+    }
+
+    specs
+        .into_iter()
+        .zip(found)
+        .map(|((name, info, icon, download, _), slot)| Tool {
             download,
             name,
             info,
             icon,
-            path: file.is_file().then_some(file),
-        });
-    };
-    add(
-        "CrystalDiskInfo",
-        || tr("SMART і ресурс диска", "SMART и ресурс диска", "SMART & drive health"),
-        1,
-        format!("Tools/CrystalDiskInfo/DiskInfo{bits}.exe"),
-        "https://crystalmark.info/en/download/",
-    );
-    add(
-        "FurMark",
-        || tr("Стрес-тест відеокарти", "Стресс-тест видеокарты", "GPU stress test"),
-        4,
-        format!("{fur}/FurMark_GUI.exe"),
-        "https://geeks3d.com/furmark/downloads/",
-    );
-    add(
-        "CPU-Z",
-        || tr("Процесор, плата й пам’ять", "Процессор, плата и память", "CPU, board & memory"),
-        2,
-        format!("Tools/CPU-Z/cpuz_x{bits}.exe"),
-        "https://www.cpuid.com/softwares/cpu-z.html",
-    );
-    add(
-        "HWMonitor",
-        || tr("Температури й напруга", "Температуры и напряжения", "Temperatures & voltages"),
-        11,
-        format!("Tools/HWMonitor/HWMonitor_x{bits}.exe"),
-        "https://www.cpuid.com/softwares/hwmonitor.html",
-    );
-    add(
-        "GPU-Z",
-        || tr("Відеокарта й датчики", "Видеокарта и датчики", "GPU specs & sensors"),
-        2,
-        format!("{fur}/gpuz/gpuz.exe"),
-        "https://www.techpowerup.com/download/techpowerup-gpu-z/",
-    );
-    let mut aida = ["Tools/AIDA64/aida64.exe", "AIDA64/aida64.exe", "aida64.exe"]
-        .iter()
-        .map(|s| dir.join(s))
-        .find(|p| p.is_file());
-    for root in [dir.join("Tools"), dir.to_owned()] {
-        if aida.is_some() {
-            break;
-        }
-        if let Ok(entries) = root.read_dir() {
-            aida = entries
-                .flatten()
-                .filter(|e| {
-                    e.file_name()
-                        .to_string_lossy()
-                        .to_ascii_lowercase()
-                        .starts_with("aida64")
-                })
-                .map(|e| e.path().join("aida64.exe"))
-                .find(|p| p.is_file());
-        }
+            path: slot.map(|(_, p)| p),
+        })
+        .collect()
+}
+
+fn start_deep_scan(root: PathBuf, tools: &[Tool]) -> Option<Receiver<Vec<Option<PathBuf>>>> {
+    if cfg!(test) || tools.iter().all(|t| t.path.is_some()) {
+        return None;
     }
-    tools.push(Tool {
-        name: "AIDA64",
-        download: "https://www.aida64.com/downloads",
-        info: || tr("Обладнання й стабільність", "Оборудование и стабильность", "System & stability"),
-        icon: 5,
-        path: aida,
+    let is64 = is_x64_os();
+    let initial: Vec<Option<(u8, PathBuf)>> = tools
+        .iter()
+        .map(|t| t.path.clone().map(|p| (2, p)))
+        .collect();
+    let (tx, rx) = mpsc::channel();
+    std::thread::spawn(move || {
+        let mut found = initial;
+        let emit = |state: &[Option<(u8, PathBuf)>]| {
+            let _ = tx.send(state.iter().map(|s| s.as_ref().map(|(_, p)| p.clone())).collect());
+        };
+        let mut seen_roots = Vec::<PathBuf>::new();
+        let mut push_unique = |p: PathBuf, depth: usize, out: &mut Vec<(PathBuf, usize)>| {
+            let key = p.to_string_lossy().to_ascii_lowercase();
+            if p.is_dir() && !seen_roots.iter().any(|s| s.to_string_lossy().to_ascii_lowercase() == key) {
+                seen_roots.push(p.clone());
+                out.push((p, depth));
+            }
+        };
+
+        let mut plan = Vec::<(PathBuf, usize)>::new();
+        // 1) Root of the drive CheckState.exe lives on (e.g., USB stick E:\)
+        let app_drive = root
+            .components()
+            .next()
+            .map(|c| PathBuf::from(c.as_os_str()))
+            .map(|mut p| {
+                if !p.to_string_lossy().ends_with('\\') {
+                    p.push("\\");
+                }
+                p
+            });
+        if let Some(d) = &app_drive {
+            push_unique(d.clone(), 6, &mut plan);
+        }
+
+        // 2) All other non-C: mounted drives (USB flash drives & secondary storage)
+        for letter in b'A'..=b'Z' {
+            if letter == b'C' {
+                continue;
+            }
+            let drive = PathBuf::from(format!("{}:\\", letter as char));
+            push_unique(drive, 5, &mut plan);
+        }
+
+        // 3) Targeted C:\ user & program directories
+        if let Some(profile) = std::env::var_os("USERPROFILE").map(PathBuf::from) {
+            for sub in ["Desktop", "Downloads", "Documents"] {
+                push_unique(profile.join(sub), 5, &mut plan);
+            }
+        }
+        for pf in ["C:\\Program Files", "C:\\Program Files (x86)"] {
+            push_unique(PathBuf::from(pf), 5, &mut plan);
+        }
+
+        // 4) Other top-level folders on C:\
+        if let Ok(entries) = std::fs::read_dir("C:\\") {
+            for entry in entries.flatten() {
+                let Ok(ft) = entry.file_type() else { continue };
+                if !ft.is_dir() || ft.is_symlink() {
+                    continue;
+                }
+                let name = entry.file_name().to_string_lossy().to_string();
+                if should_skip_dir(&name)
+                    || name.eq_ignore_ascii_case("users")
+                    || name.eq_ignore_ascii_case("program files")
+                    || name.eq_ignore_ascii_case("program files (x86)")
+                {
+                    continue;
+                }
+                push_unique(entry.path(), 4, &mut plan);
+            }
+        }
+
+        for (dir, depth) in plan {
+            if found.iter().all(|f| f.as_ref().is_some_and(|(r, _)| *r >= 2)) {
+                break;
+            }
+            scan_tree(&dir, depth, is64, &mut found, &mut |state| emit(state));
+        }
+        emit(&found);
     });
-    tools
+    Some(rx)
 }
 
 fn launch(file: &Path, admin: bool) -> io::Result<()> {
@@ -152,6 +365,7 @@ pub struct Menu {
     since: Instant,
     root: PathBuf,
     tools: Vec<Tool>,
+    tool_scan: Option<Receiver<Vec<Option<PathBuf>>>>,
     message: String,
     keys: [bool; 256],
     previous: [bool; 256],
@@ -169,6 +383,16 @@ impl Menu {
             let _ = tx.send(crate::diagnostics::identify());
         });
         let admin_scan = std::env::args_os().any(|s| s == "--admin-scan");
+        let tools = if admin_scan {
+            vec![]
+        } else {
+            find_tools(&root)
+        };
+        let tool_scan = if admin_scan {
+            None
+        } else {
+            start_deep_scan(root.clone(), &tools)
+        };
         Self {
             page: if admin_scan {
                 Page::Checker
@@ -179,11 +403,8 @@ impl Menu {
             asked: admin_scan || unsafe { IsUserAnAdmin() != 0 },
             detecting: Some(rx),
             since: Instant::now(),
-            tools: if admin_scan {
-                vec![]
-            } else {
-                find_tools(&root)
-            },
+            tools,
+            tool_scan,
             root,
             message: String::new(),
             keys: [false; 256],
@@ -287,6 +508,31 @@ impl Menu {
             });
     }
     fn home(&mut self, ui: &mut Ui, device: &Device, dark: &mut bool, t: Palette, resume: bool) {
+        if let Some(rx) = &self.tool_scan {
+            let mut finished = false;
+            loop {
+                match rx.try_recv() {
+                    Ok(paths) => {
+                        for (tool, found_path) in self.tools.iter_mut().zip(paths) {
+                            if tool.path.is_none() && found_path.is_some() {
+                                tool.path = found_path;
+                            }
+                        }
+                    }
+                    Err(mpsc::TryRecvError::Disconnected) => {
+                        finished = true;
+                        break;
+                    }
+                    Err(mpsc::TryRecvError::Empty) => break,
+                }
+            }
+            if finished {
+                self.tool_scan = None;
+                self.message.clear();
+            } else {
+                ui.ctx().request_repaint_after(Duration::from_millis(120));
+            }
+        }
         ui.spacing_mut().item_spacing = Vec2::ZERO;
         let width = (ui.available_width()
             - if ui.available_width() < 620. {
@@ -341,11 +587,20 @@ impl Menu {
         }
         if pill(ui, button(74.), 7, "", true, t) {
             self.tools = find_tools(&self.root);
-            self.message = tr(
-                "Список програм оновлено",
-                "Список программ обновлён",
-                "Tools list refreshed",
-            )
+            self.tool_scan = start_deep_scan(self.root.clone(), &self.tools);
+            self.message = if self.tool_scan.is_some() {
+                tr(
+                    "Шукаємо утиліти на дисках і флешках…",
+                    "Ищем утилиты на дисках и флешках…",
+                    "Scanning drives & USB for tools…",
+                )
+            } else {
+                tr(
+                    "Список програм оновлено",
+                    "Список программ обновлён",
+                    "Tools list refreshed",
+                )
+            }
             .into();
         }
         if pill(ui, button(22.), if *dark { 8 } else { 9 }, "", true, t) {
@@ -581,9 +836,18 @@ impl Menu {
                 }
             }
         }
-        if !self.message.is_empty() {
+        if !self.message.is_empty() || self.tool_scan.is_some() {
+            let text = if !self.message.is_empty() {
+                self.message.as_str()
+            } else {
+                tr(
+                    "Шукаємо утиліти на дисках і флешках…",
+                    "Ищем утилиты на дисках и флешках…",
+                    "Scanning drives & USB for tools…",
+                )
+            };
             let r = row(ui, 36.);
-            fit(&p, r.left_center(), &self.message, width, 14., t.ink, false);
+            fit(&p, r.left_center(), text, width, 14., t.ink, false);
         }
         let note = tr(
             "Якщо Windows обмежує доступ до SMART, TPM або BitLocker, чекер запропонує перевірку з правами адміністратора.",
@@ -753,6 +1017,29 @@ mod tests {
         std::fs::remove_file(exe).unwrap();
         std::fs::remove_dir(aida).unwrap();
         std::fs::remove_dir(folder).unwrap();
+    }
+    #[test]
+    fn deep_nested_aida_and_tools() {
+        let folder = std::env::temp_dir().join(format!("checkstate-deep-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&folder);
+        let nested_aida = folder.join("aida64extreme_740").join("unpacked").join("aida64");
+        std::fs::create_dir_all(&nested_aida).unwrap();
+        let aida_exe = nested_aida.join("aida64.exe");
+        std::fs::File::create(&aida_exe).unwrap();
+
+        let nested_cpuz = folder.join("Downloads").join("cpuz_210");
+        std::fs::create_dir_all(&nested_cpuz).unwrap();
+        let cpuz_exe = nested_cpuz.join("cpuz_x64.exe");
+        std::fs::File::create(&cpuz_exe).unwrap();
+
+        let found = find_tools(&folder);
+        assert!(found
+            .iter()
+            .any(|t| t.name == "AIDA64" && t.path.as_ref() == Some(&aida_exe)));
+        assert!(found
+            .iter()
+            .any(|t| t.name == "CPU-Z" && t.path.as_ref() == Some(&cpuz_exe)));
+        std::fs::remove_dir_all(&folder).unwrap();
     }
     #[test]
     fn launcher_layout_and_interaction() {

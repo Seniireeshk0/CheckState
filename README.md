@@ -43,13 +43,13 @@ Grab the latest builds from [GitHub Releases (`v2.1.0`)](https://github.com/Seni
 
 | Package | Size | Description |
 | --- | ---: | --- |
-| **[CheckState-Full-Bundle.zip](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip)** | **100.30 MB** | **Recommended for USB drives.** Includes `CheckState.exe` (x64), `CheckState-x86.exe` (x86), and portable `Tools/` (CrystalDiskInfo, FurMark + GPU-Z, CPU-Z, HWMonitor). |
-| [CheckState.exe](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState.exe) | 10.82 MB | Standalone Windows 10/11 (64-bit) executable. |
-| [CheckState-x86.exe](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-x86.exe) | 9.40 MB | Standalone Windows 10/11 (32-bit) executable. |
+| **[CheckState-Full-Bundle.zip](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip)** | **111.18 MB** | **Recommended for USB drives.** Includes Windows (`x64` & `x86`), Linux (`x64` & `ARM64`), macOS (`Intel` & `Apple Silicon`), and portable `Tools/` (CrystalDiskInfo, FurMark + GPU-Z, CPU-Z, HWMonitor). |
+| [CheckState.exe](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState.exe) | 10.87 MB | Standalone Windows 10/11 (64-bit) executable. |
+| [CheckState-x86.exe](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-x86.exe) | 9.44 MB | Standalone Windows 10/11 (32-bit) executable. |
 | [CheckState-Linux.zip](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Linux.zip) | 5.27 MB | Linux x64 and ARM64 binaries (executable permissions preserved). |
 | [CheckState-macOS.zip](https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-macOS.zip) | 5.58 MB | macOS Intel and Apple Silicon binaries (*unsigned build*). |
 
-> **Full Check Bundle tip:** Extract the entire `CheckState/` folder onto a USB drive and run `CheckState.exe`. To add optional AIDA64 support, place portable `aida64.exe` under `Tools/AIDA64/aida64.exe`.
+> **Full Check Bundle tip:** Extract the entire `CheckState/` folder onto a USB drive to inspect Windows, Linux, or macOS from one stick. CheckState on Windows automatically scans nested folders across your PC and USB drives to locate AIDA64 and other portable tools.
 
 ---
 
@@ -62,7 +62,7 @@ Grab the latest builds from [GitHub Releases (`v2.1.0`)](https://github.com/Seni
 - **Enterprise lock & security checks** — Checks MDM enrollment (`MDMRegistration.dll`), Microsoft Entra ID / Azure AD, Domain join, workplace accounts (`dsregcmd /status`), Windows activation, TPM 2.0, and BitLocker encryption status.
 - **Device Manager error scan** — Flags present hardware reporting non-zero `ConfigManagerErrorCode` errors.
 - **Built-in interactive tests** — Full matrix **keyboard test** (highlights pressed and tested keys) and 6-color fullscreen **display test** for dead pixels.
-- **Portable USB utility launcher** — Detects and launches `CrystalDiskInfo`, `FurMark`, `CPU-Z`, `HWMonitor`, `GPU-Z`, and optional `AIDA64`. Missing utilities show a **Download** button that opens the official developer download page.
+- **Portable USB utility launcher with full PC & USB scanning** — Automatically finds `CrystalDiskInfo`, `FurMark`, `CPU-Z`, `HWMonitor`, `GPU-Z`, and optional `AIDA64` even inside nested subfolders across the app directory, USB flash drives, secondary drives, and user folders (`Desktop`, `Downloads`, `Documents`, `Program Files`). Missing utilities show a **Download** button that opens the official developer download page.
 - **Automatic admin elevation** — When Windows restricts access to SMART, TPM, or BitLocker, CheckState offers to re-run the scan with administrator privileges while preserving your chosen language.
 - **Offline text report export** — Saves a UTF-8 `checkstate_report.txt` next to the app with all findings and manual checklist ticks.
 - **Cross-platform Linux & macOS companion** — Standalone Go binary serving a local loopback browser UI with hardware, battery, drive/SMART (`smartmontools`), security (TPM/Secure Boot on Linux; FileVault/SIP/MDM/DEP on macOS), keyboard, and display checks.
