@@ -8,7 +8,7 @@
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20x64%2Fx86%20%7C%20Linux%20%7C%20macOS-5b40c6)](#downloads)
 [![Languages](https://img.shields.io/badge/languages-EN%20%7C%20UK%20%7C%20RU-10644c)](#multilingual-interface)
 
-[Downloads](#downloads) · [Screenshots](#screenshots) · [Features](#features) · [Build from source](#build-from-source)
+[Website](https://checkstate.pages.dev) · [Downloads](#downloads) · [Screenshots](#screenshots) · [Features](#features) · [Build from source](#build-from-source)
 
 </div>
 
