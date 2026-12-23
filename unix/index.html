@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CheckState</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f5f4fa;--ink:#211e32;--muted:#615d70;--card:white;--accent:#5b40c6;--on:white;--hero:#e6e0ff;--warn:#99450b;margin:auto;max-width:1010px;padding:24px;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
+body.dark{--bg:#121117;--ink:#f4f0ff;--muted:#c3bfd2;--card:#211f29;--accent:#c9bcff;--on:#321976;--hero:#362d5b;--warn:#ffcb89}
+header,.bar,nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:22px;display:flex;align-items:center;gap:12px}svg{background:var(--accent);color:var(--on);border-radius:14px;padding:7px}
+section,article,details{padding:22px;border-radius:22px;background:var(--card);overflow-wrap:anywhere}
+section{background:var(--hero);padding:clamp(20px,4vw,38px);margin:22px 0}
+h2{font-size:clamp(22px,4vw,34px);line-height:1.24;margin:6px 0}
+p,small{color:var(--muted)}nav{margin-top:22px}
+button,a{display:inline-block;border:0;border-radius:30px;padding:12px 18px;color:var(--ink);background:var(--card);text-decoration:none;font:600 14px system-ui;cursor:pointer;transition:border-radius .25s cubic-bezier(.34,1.56,.64,1)}
+button:hover,a:hover{box-shadow:0 0 0 2px var(--accent);border-radius:14px}button:disabled{opacity:.65}
+.primary,a{color:var(--on);background:var(--accent)}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:14px;margin:16px 0}
+summary{cursor:pointer;font-size:18px;font-weight:650}details p{margin-top:8px}.warn{color:var(--warn)}[hidden]{display:none!important}label{display:block;margin:10px 0}
+#pixels{position:fixed;inset:0;cursor:none;z-index:5}kbd{display:inline-block;margin:4px;padding:10px;border-radius:10px;background:var(--hero)}kbd.active{background:var(--accent);color:var(--on)}
+#keyboard,#smart{margin:16px 0}#status{margin-top:12px}
+</style>
+<header>
+  <h1><svg width="44" height="44" viewBox="0 0 30 30"><path d="M2 15h7l3-10 6 20 3-10h7" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linejoin="round"/></svg>CheckState</h1>
+  <div class="controls"><button id="lang">EN</button><button id="theme">Toggle theme</button></div>
+</header>
+<section>
+<small id="platform"></small>
+<h2 id="device"></h2>
+<p id="profile"></p>
+<nav><button class="primary" id="scan"></button><button id="keys"></button><button id="screenTest"></button><button hidden id="save"></button></nav>
+<p role="status" id="status" hidden></p></section>
+<article hidden id="keyboard"><div class="bar"><h3 id="kbTitle"></h3><button class="primary" id="reset"></button></div><p id="kbHint"></p><div id="seen"></div></article>
+<div hidden id="pixels"></div>
+<div id="cards"></div>
+<article id="smart" class="bar" hidden><div><h3>smartmontools</h3><p id="smartHint"></p></div><a id="smartLink" href="https://www.smartmontools.org/#downloads" target="_blank" rel="noreferrer"></a></article>
+<article><h3 id="manualTitle"></h3>
+<label><input type="checkbox"><span id="m0"></span></label>
+<label><input type="checkbox"><span id="m1"></span></label>
+<label><input type="checkbox"><span id="m2"></span></label>
+<label><input type="checkbox"><span id="m3"></span></label>
+<small id="screenHint"></small></article>
+<script>
+const el=id=>document.getElementById(id)
+const i18n={
+ en:{
+  theme:'Toggle theme',platform:'Device diagnostics',device:'Computer inspection',profile:'Hardware, drives, battery & security',
+  scan:'Start check',rescan:'Run again',keys:'Keyboard',screen:'Display',save:'Save report',
+  kbTitle:'Keyboard test',reset:'Clear',kbHint:'Press keys. Active keys stay highlighted. Press Esc to exit.',
+  smartHint:'Install smartctl for SMART readings and run the check again.',smartBtn:'Download',
+  manualTitle:'Manual checks',
+  m0:' No dead pixels on display',m1:' Keyboard, touch, or pointer works',m2:' Ports and charging work properly',m3:' Audio, network, and camera work',
+  screenHint:'Display test · click or press Space for next color, Esc to exit.',
+  scanning:'Reading system data…',profilePrefix:'Profile · ',warnTag:' · Warning',noData:'Data unavailable',
+  summary:(n,w)=>`Groups checked — ${n} · Warnings — ${w}`,
+  err:'No response. Retry or restart CheckState.'
+ },
+ uk:{
+  theme:'Змінити тему',platform:'Діагностика пристрою',device:'Перевірка комп’ютера',profile:'Комплектація, накопичувачі, батарея та захист',
+  scan:'Почати перевірку',rescan:'Повторити перевірку',keys:'Клавіатура',screen:'Екран',save:'Зберегти звіт',
+  kbTitle:'Перевірка клавіатури',reset:'Очистити',kbHint:'Натискайте клавіші. Підсвічені клавіші зараз затиснуті. Esc завершує тест.',
+  smartHint:'Для SMART установіть smartctl і повторіть перевірку.',smartBtn:'Завантажити',
+  manualTitle:'Перевірити вручну',
+  m0:' Екран без битих пікселів',m1:' Клавіатура, сенсор або вказівник працюють',m2:' Порти й живлення справні',m3:' Звук, мережа та камера працюють',
+  screenHint:'Тест екрана · клік або пробіл змінює колір, Esc завершує тест.',
+  scanning:'Читаємо дані системи…',profilePrefix:'Профіль · ',warnTag:' · Увага',noData:'Дані недоступні',
+  summary:(n,w)=>`Груп перевірено — ${n} · З попередженнями — ${w}`,
+  err:'Немає відповіді. Повторіть перевірку або запустіть CheckState знову.'
+ },
+ ru:{
+  theme:'Сменить тему',platform:'Диагностика устройства',device:'Проверка компьютера',profile:'Комплектация, накопители, батарея и защита',
+  scan:'Начать проверку',rescan:'Повторить проверку',keys:'Клавиатура',screen:'Экран',save:'Сохранить отчёт',
+  kbTitle:'Проверка клавиатуры',reset:'Очистить',kbHint:'Нажимайте клавиши. Подсвеченные клавиши сейчас зажаты. Esc завершает тест.',
+  smartHint:'Для SMART установите smartctl и повторите проверку.',smartBtn:'Скачать',
+  manualTitle:'Проверить вручную',
+  m0:' Экран без битых пикселей',m1:' Клавиатура, сенсор или тачпад работают',m2:' Порты и питание исправны',m3:' Звук, сеть и камера работают',
+  screenHint:'Тест экрана · клик или пробел меняет цвет, Esc завершает тест.',
+  scanning:'Читаем данные системы…',profilePrefix:'Профиль · ',warnTag:' · Внимание',noData:'Данные недоступны',
+  summary:(n,w)=>`Групп проверено — ${n} · С предупреждениями — ${w}`,
+  err:'Нет ответа. Повторите проверку или перезапустите CheckState.'
+ }
+}
+const langs=['en','uk','ru']
+let lang=localStorage.getItem('cs-lang')||'en'
+if(!langs.includes(lang))lang='en'
+let result
+function applyLang(){
+ const t=i18n[lang]
+ document.documentElement.lang=lang
+ el('lang').textContent=lang.toUpperCase()
+ el('theme').textContent=t.theme
+ if(!result){el('platform').textContent=t.platform;el('device').textContent=t.device;el('profile').textContent=t.profile}
+ el('scan').textContent=result?t.rescan:t.scan
+ el('keys').textContent=t.keys;el('screenTest').textContent=t.screen;el('save').textContent=t.save
+ el('kbTitle').textContent=t.kbTitle;el('reset').textContent=t.reset;el('kbHint').textContent=t.kbHint
+ el('smartHint').textContent=t.smartHint;el('smartLink').textContent=t.smartBtn
+ el('manualTitle').textContent=t.manualTitle
+ el('m0').textContent=t.m0;el('m1').textContent=t.m1;el('m2').textContent=t.m2;el('m3').textContent=t.m3
+ el('screenHint').textContent=t.screenHint
+}
+el('lang').onclick=()=>{lang=langs[(langs.indexOf(lang)+1)%langs.length];localStorage.setItem('cs-lang',lang);applyLang();if(result)el('scan').click()}
+const theme=document.body.classList
+theme.toggle('dark',matchMedia('(prefers-color-scheme:dark)').matches)
+el('theme').onclick=()=>theme.toggle('dark')
+applyLang()
+function message(text){el('status').hidden=!text;el('status').textContent=text}
+function line(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+el('scan').onclick=async()=>{
+ const t=i18n[lang]
+ const scan=el('scan')
+ scan.disabled=true
+ result=null
+ el('cards').replaceChildren()
+ el('save').hidden=el('smart').hidden=true
+ message(t.scanning)
+ try{
+  const response=await fetch('scan?lang='+lang)
+  if(!response.ok)throw Error()
+  result=await response.json()
+  el('device').textContent=result.Device
+  el('platform').textContent=result.Platform
+  el('profile').textContent=t.profilePrefix+result.Profile
+  let warnings=0
+  for(const card of result.Cards){
+   const item=document.createElement('details')
+   item.open=true
+   const title=line(item,'summary',card.Title+(card.Warning?t.warnTag:''))
+   if(card.Warning){title.className='warn';warnings++}
+   for(const entry of card.Lines||[t.noData])line(item,'p',entry)
+   el('cards').append(item)
+  }
+  message(t.summary(result.Cards.length,warnings))
+  el('save').hidden=false
+  el('smart').hidden=result.Smartctl
+ }catch{message(t.err)}
+ finally{scan.disabled=false;scan.textContent=i18n[lang].rescan}
+}
+el('save').onclick=()=>{
+ const t=i18n[lang]
+ const text=['CheckState',result.Platform,result.Device,result.Profile]
+ for(const card of result.Cards)text.push('',card.Title+(card.Warning?t.warnTag:''),...(card.Lines||[t.noData]))
+ for(const box of document.querySelectorAll('input'))text.push((box.checked?'[x] ':'[ ] ')+box.parentNode.textContent.trim())
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([text.join('\n')],{type:'text/plain;charset=utf-8'}))
+ a.download='CheckState.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+const pixels=el('pixels'),keyboard=el('keyboard'),colors=['white','red','lime','blue','black','gray']
+let color=0
+function endScreen(){pixels.hidden=true;if(document.fullscreenElement)document.exitFullscreen()}
+function next(){if(++color===colors.length)endScreen();else pixels.style.background=colors[color]}
+el('screenTest').onclick=()=>{keyboard.hidden=true;color=0;pixels.style.background=colors[0];pixels.hidden=false;pixels.requestFullscreen?.().catch(()=>{})}
+pixels.onclick=next
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)pixels.hidden=true}
+el('keys').onclick=()=>{keyboard.hidden=!keyboard.hidden;el('keys').blur()}
+el('reset').onclick=()=>{el('seen').replaceChildren();el('reset').blur()}
+window.onkeydown=e=>{
+ if(!pixels.hidden){e.preventDefault();if(e.key==='Escape')endScreen();else if(!e.repeat&&['Space','ArrowRight'].includes(e.code))next();return}
+ if(keyboard.hidden)return
+ if(e.key==='Escape'){keyboard.hidden=true;return}
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ e.preventDefault()
+ const key=el('key-'+e.code)||line(el('seen'),'kbd',e.code)
+ key.id='key-'+e.code;key.className='active'
+}
+window.onkeyup=e=>el('key-'+e.code)?.classList.remove('active')
+window.onblur=()=>document.querySelectorAll('kbd').forEach(k=>k.className='')
+setInterval(()=>fetch('ping').catch(()=>{}),45000)
+</script></html>

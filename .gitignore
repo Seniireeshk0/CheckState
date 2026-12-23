@@ -1,0 +1,12 @@
+target/
+releases/
+Tools/
+docs/history/
+.taste-skill/
+site/node_modules/
+unix/dist/
+CheckState.exe
+CheckState-x86.exe
+checkstate_report.txt
+*.zip
+*.log
