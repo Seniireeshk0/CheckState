@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CheckState: Check any PC before buying</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta name="description" content="Portable hardware diagnostics and USB utility launcher for Windows, Linux, and macOS. Check battery wear, NVMe/SATA SMART, enterprise locks, keyboard, and display before you buy.">
+  <meta name="theme-color" content="#5b40c6">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CheckState">
+  <meta property="og:url" content="https://checkstate.pages.dev/en">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:title" content="CheckState: Check any PC before buying">
+  <meta property="og:description" content="Portable hardware diagnostics and USB utility launcher for Windows, Linux, and macOS. Check battery wear, NVMe/SATA SMART, enterprise locks, keyboard, and display before you buy.">
+  <meta property="og:image" content="https://checkstate.pages.dev/assets/og-en.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CheckState hardware diagnostic interface and 100-point score badge">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CheckState: Check any PC before buying">
+  <meta name="twitter:description" content="Portable hardware diagnostics and USB utility launcher for Windows, Linux, and macOS. Check battery wear, NVMe/SATA SMART, enterprise locks, keyboard, and display before you buy.">
+  <meta name="twitter:image" content="https://checkstate.pages.dev/assets/og-en.png">
+  <link rel="alternate" hreflang="en" href="https://checkstate.pages.dev/en">
+  <link rel="alternate" hreflang="uk" href="https://checkstate.pages.dev/uk">
+  <link rel="alternate" hreflang="ru" href="https://checkstate.pages.dev/ru">
+  <link rel="alternate" hreflang="x-default" href="https://checkstate.pages.dev/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="CheckState by Sen1ireeshk0 home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+            <path d="M62.00,32.00L61.68,33.95L60.78,35.79L59.51,37.47L58.15,39.01L56.96,40.47L56.11,41.99L55.64,43.66L55.45,45.54L55.32,47.58L55.03,49.67L54.36,51.61L53.21,53.21L51.61,54.36L49.67,55.03L47.58,55.32L45.54,55.45L43.66,55.64L41.99,56.11L40.47,56.96L39.01,58.15L37.47,59.51L35.79,60.78L33.95,61.68L32.00,62.00L30.05,61.68L28.21,60.78L26.53,59.51L24.99,58.15L23.53,56.96L22.01,56.11L20.34,55.64L18.46,55.45L16.42,55.32L14.33,55.03L12.39,54.36L10.79,53.21L9.64,51.61L8.97,49.67L8.68,47.58L8.55,45.54L8.36,43.66L7.89,41.99L7.04,40.47L5.85,39.01L4.49,37.47L3.22,35.79L2.32,33.95L2.00,32.00L2.32,30.05L3.22,28.21L4.49,26.53L5.85,24.99L7.04,23.53L7.89,22.01L8.36,20.34L8.55,18.46L8.68,16.42L8.97,14.33L9.64,12.39L10.79,10.79L12.39,9.64L14.33,8.97L16.42,8.68L18.46,8.55L20.34,8.36L22.01,7.89L23.53,7.04L24.99,5.85L26.53,4.49L28.21,3.22L30.05,2.32L32.00,2.00L33.95,2.32L35.79,3.22L37.47,4.49L39.01,5.85L40.47,7.04L41.99,7.89L43.66,8.36L45.54,8.55L47.58,8.68L49.67,8.97L51.61,9.64L53.21,10.79L54.36,12.39L55.03,14.33L55.32,16.42L55.45,18.46L55.64,20.34L56.11,22.01L56.96,23.53L58.15,24.99L59.51,26.53L60.78,28.21L61.68,30.05Z" fill="var(--accent)"/>
+            <path d="M44.93,43.64 A17.4,17.4 0 1,1 44.93,20.36" stroke="var(--on-accent)" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M21.4,33.2 L27.0,33.2 L30.2,39.0 L40.6,25.0" stroke="var(--on-accent)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="43.5" cy="23.8" r="3.6" fill="var(--logo-dot)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CheckState</strong>
+          <small>by Sen1ireeshk0</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#showcase" data-i18n="navScreens">Screenshots</a>
+        <a href="#simulator" data-i18n="navSim">Scoring</a>
+        <a href="#checks" data-i18n="navChecks">Features</a>
+        <a href="#downloads" data-i18n="navDownloads">Downloads</a>
+        <a href="https://github.com/Seniireeshk0/CheckState" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="langBtn" class="btn btn-surface btn-lang" type="button" aria-label="Switch language">EN</button>
+        <button id="themeBtn" class="btn btn-surface btn-icon" type="button" aria-label="Toggle color theme">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#downloads" data-i18n="navCta">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">Check any PC before buying</h1>
+          <p class="lead" data-i18n="heroLead">CheckState runs straight from a USB drive on Windows, Linux, and macOS. It scores battery wear, drive SMART health, enterprise locks, and launches portable stress tools in one window.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip" data-win-download="1" data-i18n="heroPrimary">Download Full Bundle</a>
+            <a class="btn btn-surface btn-lg" href="https://github.com/Seniireeshk0/CheckState" target="_blank" rel="noreferrer" data-i18n="heroSecondary">View on GitHub</a>
+          </div>
+          <p class="hero-meta" data-i18n="heroMeta">v2.1.0 · Full Bundle 111.18 MB · English, Ukrainian, Russian</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="shot-frame">
+            <img src="/assets/home-light-en.png" width="1000" height="720" alt="CheckState home screen in English showing detected PC and portable USB diagnostic tools">
+          </div>
+          <div class="hero-flower-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" id="heroFlower"></svg>
+            <div class="hero-flower-text">
+              <strong>100</strong>
+              <span>pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-strip" data-reveal>
+        <span class="wave-strip-text" data-i18n="waveText">Six parallel hardware probes. Zero installation required.</span>
+        <div class="wave-track" aria-hidden="true">
+          <svg viewBox="0 0 600 18" preserveAspectRatio="none">
+            <path d="M0 9 Q 12.5 2, 25 9 T 50 9 T 75 9 T 100 9 T 125 9 T 150 9 T 175 9 T 200 9 T 225 9 T 250 9 T 275 9 T 300 9 T 325 9 T 350 9 T 375 9 T 400 9 T 425 9 T 450 9 T 475 9 T 500 9 T 525 9 T 550 9 T 575 9 T 600 9" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="section wrap">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="screensTitle">Real screens from the app</h2>
+        <p class="section-intro" data-i18n="screensLead">Every screenshot below is captured live from CheckState v2.1.0 running in English on Windows.</p>
+      </div>
+
+      <div class="showcase-stack">
+        <article class="showcase-row" data-reveal>
+          <div class="showcase-media shot-frame">
+            <img src="/assets/diagnostics-en.png" width="1000" height="720" alt="CheckState diagnostics screen displaying 70 out of 100 preliminary score and six hardware cards">
+          </div>
+          <div class="showcase-text">
+            <h3 data-i18n="shot1Title">Transparent 100-point verdict</h3>
+            <p data-i18n="shot1Body">CheckState separates unknown values from healthy ones. If Windows blocks access to SMART, TPM, or BitLocker, it offers an elevated administrator scan while keeping your selected language.</p>
+            <p class="showcase-caption" data-i18n="shot1Cap">Battery, storage, hardware, enterprise locks, devices, and security cards expand for full raw details.</p>
+          </div>
+        </article>
+
+        <article class="showcase-row reverse" data-reveal>
+          <div class="showcase-media shot-frame">
+            <img src="/assets/keyboard-en.png" width="1000" height="720" alt="CheckState interactive keyboard test showing tested keys highlighted in green">
+          </div>
+          <div class="showcase-text">
+            <h3 data-i18n="shot2Title">Built-in keyboard and display tests</h3>
+            <p data-i18n="shot2Body">Spot dead keys, stuck switches, and bad pixels in seconds. Pressed keys light up violet while tested keys stay green, and the display check cycles through six full-screen solid colors.</p>
+            <p class="showcase-caption" data-i18n="shot2Cap">Also includes quick counts of unique keys pressed and the last registered key.</p>
+          </div>
+        </article>
+
+        <article class="showcase-row" data-reveal>
+          <div class="showcase-media shot-frame">
+            <img src="/assets/home-dark-en.png" width="1000" height="720" alt="CheckState dark mode home screen showing bundled portable utilities and AIDA64 Download button">
+          </div>
+          <div class="showcase-text">
+            <h3 data-i18n="shot3Title">Dark mode and portable USB launcher</h3>
+            <p data-i18n="shot3Body">CheckState automatically scans nested folders across your PC and USB flash drives to find CrystalDiskInfo, FurMark, CPU-Z, HWMonitor, GPU-Z, and AIDA64. Any missing tool shows a Download button to its official site.</p>
+            <p class="showcase-caption" data-i18n="shot3Cap">Automatic light and dark Material 3 Expressive themes match your environment.</p>
+          </div>
+        </article>
+
+        <article class="showcase-row reverse" data-reveal>
+          <div class="showcase-media shot-frame">
+            <img src="/assets/scanning-en.png" width="1000" height="720" alt="CheckState wavy progress scanning indicator at 5 out of 6 probes">
+          </div>
+          <div class="showcase-text">
+            <h3 data-i18n="shot4Title">Fast parallel probes</h3>
+            <p data-i18n="shot4Body">Each diagnostic group runs in its own isolated thread and COM apartment. One slow driver never freezes the interface or blocks the remaining checks.</p>
+            <p class="showcase-caption" data-i18n="shot4Cap">Expressive wavy progress and a rotating scalloped badge track progress live.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="simulator" class="section wrap">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="simTitle">Try the scoring model</h2>
+        <p class="section-intro" data-i18n="simLead">Toggle real inspection findings below to see how CheckState calculates its verdict using the exact rules from the desktop app.</p>
+      </div>
+
+      <div class="sim-panel" data-reveal>
+        <div class="sim-result">
+          <div class="sim-score-wrap">
+            <div class="score-flower" id="simFlower">
+              <svg viewBox="0 0 120 120" id="simFlowerSvg"></svg>
+              <div class="score-readout">
+                <strong id="simScore">100</strong>
+                <span>/ 100</span>
+              </div>
+            </div>
+            <div>
+              <p class="sim-verdict" id="simVerdict">Safe to buy</p>
+              <p class="sim-notes" id="simNotes">All 6 checks passed</p>
+            </div>
+          </div>
+          <div class="sim-alert" id="simAlert" hidden data-i18n="simBlocked">DO NOT BUY / ENTERPRISE LOCK DETECTED</div>
+        </div>
+
+        <div class="sim-controls" role="group" aria-label="Diagnostic conditions">
+          <button type="button" class="sim-toggle" data-flag="bat20" aria-pressed="false">
+            <span class="sim-toggle-title" data-i18n="fBat20">Battery wear 20–30%</span>
+            <span class="sim-toggle-pts">−10</span>
+          </button>
+          <button type="button" class="sim-toggle" data-flag="bat30" aria-pressed="false">
+            <span class="sim-toggle-title" data-i18n="fBat30">Battery wear over 30%</span>
+            <span class="sim-toggle-pts">−25</span>
+          </button>
+          <button type="button" class="sim-toggle" data-flag="ssdWear" aria-pressed="false">
+            <span class="sim-toggle-title" data-i18n="fSsdWear">SSD wear over 30%</span>
+            <span class="sim-toggle-pts">−15</span>
+          </button>
+          <button type="button" class="sim-toggle" data-flag="ssdErr" aria-pressed="false">
+            <span class="sim-toggle-title" data-i18n="fSsdErr">SMART media errors</span>
+            <span class="sim-toggle-pts">−30</span>
+          </button>
+          <button type="button" class="sim-toggle" data-flag="mdm" aria-pressed="false">
+            <span class="sim-toggle-title" data-i18n="fMdm">MDM / Entra ID / domain lock</span>
+            <span class="sim-toggle-pts">−50</span>
+          </button>
+          <button type="button" class="sim-toggle" data-flag="devErr" aria-pressed="false">
+            <span class="sim-toggle-title" data-i18n="fDevErr">3 Device Manager errors</span>
+            <span class="sim-toggle-pts">−30</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="checks" class="section wrap">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="checksTitle">What CheckState checks</h2>
+        <p class="section-intro" data-i18n="checksLead">Built strictly read-only so you never alter a seller's laptop while verifying it.</p>
+      </div>
+
+      <div class="checks-grid">
+        <article class="check-row" data-reveal>
+          <h3 data-i18n="cBatT">Battery capacity and cycles</h3>
+          <p data-i18n="cBatD">Reads design capacity, full-charge capacity, and cycle count via Windows.Devices.Power with WMI fallback. Desktop PCs without batteries are automatically detected.</p>
+        </article>
+
+        <article class="check-row" data-reveal>
+          <h3 data-i18n="cDiskT">NVMe and SATA SMART health</h3>
+          <p data-i18n="cDiskD">Parses NVMe Health Log 02h and SATA READ DATA directly, including wear life for SK hynix SC311/SC401 (0xE9), Kingston SA400 (0xE7), and Samsung SSDs (0xB1).</p>
+        </article>
+
+        <article class="check-row" data-reveal>
+          <h3 data-i18n="cCorpT">Enterprise locks and BitLocker</h3>
+          <p data-i18n="cCorpD">Checks MDM registration, Microsoft Entra ID, domain join, workplace accounts, Windows activation, TPM 2.0, and BitLocker encryption state before handover.</p>
+        </article>
+
+        <article class="check-row" data-reveal>
+          <h3 data-i18n="cCrossT">Linux and macOS companion</h3>
+          <p data-i18n="cCrossD">Standalone Go binaries open a local browser UI with hardware, battery, SMART (via smartmontools), Secure Boot, FileVault, SIP, MDM/DEP, keyboard, and display tests.</p>
+        </article>
+
+        <article class="check-row wide" data-reveal>
+          <div>
+            <h3 data-i18n="cBundleT">Portable tools included in the Full Bundle</h3>
+            <p data-i18n="cBundleD">Extract once onto one USB flash drive to inspect Windows, Linux, or macOS. Drop portable AIDA64 into any subfolder on your PC or USB drive and CheckState finds it automatically.</p>
+          </div>
+          <div class="tools-inline">
+            <span class="tool-chip">Windows x64/x86</span>
+            <span class="tool-chip">Linux x64/ARM64</span>
+            <span class="tool-chip">macOS Intel/M</span>
+            <span class="tool-chip">CrystalDiskInfo</span>
+            <span class="tool-chip">FurMark</span>
+            <span class="tool-chip">GPU-Z</span>
+            <span class="tool-chip">CPU-Z</span>
+            <span class="tool-chip">HWMonitor</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="downloads" class="section wrap">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="dlTitle">Download CheckState v2.1.0</h2>
+        <p class="section-intro" data-i18n="dlLead">Choose the complete USB archive with every portable tool, or grab a standalone binary for your platform.</p>
+      </div>
+
+      <div class="bundle-panel" data-reveal>
+        <div>
+          <h3 data-i18n="bundleTitle">Full Check Bundle (Windows, Linux, macOS)</h3>
+          <p data-i18n="bundleDesc">CheckState for Windows (x64 & x86), Linux (x64 & ARM64), and macOS (Intel & Apple Silicon), plus CrystalDiskInfo, FurMark, GPU-Z, CPU-Z, and HWMonitor. Unpack onto one USB drive and inspect any machine.</p>
+          <p class="bundle-contents" data-i18n="bundleFiles">CheckState-Full-Bundle.zip · English, Ukrainian, and Russian built in</p>
+        </div>
+        <div class="bundle-action">
+          <a class="btn bundle-btn btn-lg" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Full-Bundle.zip" data-win-download="1" data-i18n="bundleBtn">Download ZIP</a>
+          <span class="bundle-size">111.18 MB · GitHub Releases</span>
+        </div>
+      </div>
+
+      <div class="download-list">
+        <div class="dl-row" data-reveal>
+          <div class="dl-info">
+            <h3 data-i18n="dlWin64T">Windows x64</h3>
+            <p data-i18n="dlWin64D">Standalone CheckState.exe for 64-bit Windows 10 and 11.</p>
+          </div>
+          <span class="dl-size">10.87 MB</span>
+          <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState.exe" data-win-download="1" data-i18n="dlAction">Download</a>
+        </div>
+
+        <div class="dl-row" data-reveal>
+          <div class="dl-info">
+            <h3 data-i18n="dlWin86T">Windows x86</h3>
+            <p data-i18n="dlWin86D">Standalone CheckState-x86.exe for older 32-bit Windows systems.</p>
+          </div>
+          <span class="dl-size">9.44 MB</span>
+          <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-x86.exe" data-win-download="1" data-i18n="dlAction">Download</a>
+        </div>
+
+        <div class="dl-row" data-reveal>
+          <div class="dl-info">
+            <h3 data-i18n="dlLinuxT">Linux (x64 & ARM64)</h3>
+            <p data-i18n="dlLinuxD">CheckState-Linux.zip with executable permissions preserved for both architectures.</p>
+          </div>
+          <span class="dl-size">5.27 MB</span>
+          <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-Linux.zip" data-i18n="dlAction">Download</a>
+        </div>
+
+        <div class="dl-row" data-reveal>
+          <div class="dl-info">
+            <h3 data-i18n="dlMacT">macOS (Intel & Apple Silicon)</h3>
+            <p data-i18n="dlMacD">CheckState-macOS.zip companion binaries (unsigned build).</p>
+          </div>
+          <span class="dl-size">5.58 MB</span>
+          <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState/releases/download/v2.1.0/CheckState-macOS.zip" data-i18n="dlAction">Download</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="first-run" class="section wrap">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="frTitle">First launch on Windows</h2>
+        <p class="section-intro" data-i18n="frLead">CheckState is free and open-source without a paid code-signing certificate. Windows shows a standard SmartScreen notice for any new unsigned app; that is completely normal.</p>
+      </div>
+
+      <div class="smartscreen-grid">
+        <article class="ss-card" data-reveal>
+          <div class="ss-dialog" data-ui aria-label="Windows SmartScreen first window">
+            <div class="ss-close" aria-hidden="true">×</div>
+            <div class="ss-heading" data-i18n="ssHeading">Windows protected your PC</div>
+            <p class="ss-body" data-i18n="ssBody">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <div class="ss-link-row">
+              <span class="ss-more ss-focus" data-i18n="ssMore">More info</span>
+            </div>
+            <div class="ss-actions">
+              <span class="ss-btn" data-i18n="ssDontRun">Don’t run</span>
+            </div>
+          </div>
+          <div class="ss-caption">
+            <h3 data-i18n="frStep1T">Open the details</h3>
+            <p data-i18n="frStep1D">If you downloaded the ZIP archive, extract it first. Run CheckState.exe, and when this window appears, click the highlighted «More info» link.</p>
+          </div>
+        </article>
+
+        <article class="ss-card" data-reveal>
+          <div class="ss-dialog" data-ui aria-label="Windows SmartScreen second window">
+            <div class="ss-close" aria-hidden="true">×</div>
+            <div class="ss-heading" data-i18n="ssHeading">Windows protected your PC</div>
+            <p class="ss-body" data-i18n="ssBody">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <div class="ss-meta">
+              <div><span data-i18n="ssAppLbl">App:</span> <strong>CheckState.exe</strong></div>
+              <div><span data-i18n="ssPubLbl">Publisher:</span> <span data-i18n="ssUnknown">Unknown publisher</span></div>
+            </div>
+            <div class="ss-actions">
+              <span class="ss-btn ss-focus" data-i18n="ssRunAnyway">Run anyway</span>
+              <span class="ss-btn" data-i18n="ssDontRun">Don’t run</span>
+            </div>
+          </div>
+          <div class="ss-caption">
+            <h3 data-i18n="frStep2T">Confirm launch</h3>
+            <p data-i18n="frStep2D">Click the highlighted «Run anyway» button. Windows remembers your choice for this file, so this notice will not keep coming back.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="trust-strip" data-reveal>
+        <p data-i18n="frTrust">Why is this safe? CheckState works strictly read-only, never installs background services, and never modifies system files. You can inspect every line of source code yourself.</p>
+        <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState" target="_blank" rel="noreferrer" data-i18n="frTrustBtn">Inspect source on GitHub</a>
+      </div>
+    </section>
+
+    <section id="faq" class="section wrap">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="faqTitle">Common questions</h2>
+        <p class="section-intro" data-i18n="faqLead">Key details to keep in mind before testing a used laptop or desktop.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" data-reveal>
+          <summary data-i18n="q1">Why does CheckState ask for administrator rights?</summary>
+          <p data-i18n="a1">Standard Windows accounts can restrict direct NVMe/SATA SMART reads, TPM details, and BitLocker status. CheckState asks once to re-run the inspection elevated in the same language, and never writes to your drives.</p>
+        </details>
+
+        <details class="faq-item" data-reveal>
+          <summary data-i18n="q2">Can it detect Windows Autopilot offline?</summary>
+          <p data-i18n="a2">No tool can completely rule out Autopilot enrollment offline. CheckState checks local MDM, Microsoft Entra ID, domain join, and workplace accounts, and reminds you to test initial setup with internet access before paying.</p>
+        </details>
+
+        <details class="faq-item" data-reveal>
+          <summary data-i18n="q3">How do I run the macOS or Linux builds?</summary>
+          <p data-i18n="a3">Unzip the archive and run the binary matching your CPU. On macOS the build is unsigned, so if Gatekeeper blocks it run <code>xattr -d com.apple.quarantine CheckState-darwin-*</code>. Install smartmontools for detailed SMART data.</p>
+        </details>
+
+        <details class="faq-item" data-reveal>
+          <summary data-i18n="q4">How do I switch between English, Ukrainian, and Russian?</summary>
+          <p data-i18n="a4">Click the language button in the top bar of the app or website at any time. You can also launch the Windows app with <code>--lang en</code>, <code>--lang uk</code>, or <code>--lang ru</code>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <p class="section-intro" data-i18n="footerTag">Open hardware inspection built for USB drives and offline checks.</p>
+        <div class="footer-links">
+          <a href="#downloads" data-i18n="navDownloads">Downloads</a>
+          <a href="#showcase" data-i18n="navScreens">Screenshots</a>
+          <a href="https://github.com/Seniireeshk0/CheckState" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/Seniireeshk0/CheckState/releases/latest" target="_blank" rel="noreferrer" data-i18n="footerReleases">Releases</a>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <div class="footer-wordmark">CheckState</div>
+        <div class="footer-by">by Sen1ireeshk0</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>CheckState v2.1.0 · by Sen1ireeshk0</span>
+        <span data-i18n="footerFont">Material 3 Expressive · Manrope & Noto Sans</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="downloadModal" class="dl-modal" aria-labelledby="dlModalTitle">
+    <div class="dl-modal-inner">
+      <div class="dl-modal-head">
+        <div>
+          <h2 id="dlModalTitle" class="dl-modal-title" data-i18n="dlModalTitle">Download started: first launch on Windows</h2>
+          <p class="dl-modal-sub" data-i18n="dlModalSub">Windows shows SmartScreen for any free open-source .exe without a paid certificate. It is completely safe and read-only.</p>
+        </div>
+        <button id="dlModalClose" class="btn btn-tonal btn-icon" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="smartscreen-grid">
+        <article class="ss-card ss-card-modal">
+          <div class="ss-dialog" data-ui aria-label="Windows SmartScreen first window">
+            <div class="ss-close" aria-hidden="true">×</div>
+            <div class="ss-heading" data-i18n="ssHeading">Windows protected your PC</div>
+            <p class="ss-body" data-i18n="ssBody">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <div class="ss-link-row">
+              <span class="ss-more ss-focus" data-i18n="ssMore">More info</span>
+            </div>
+            <div class="ss-actions">
+              <span class="ss-btn" data-i18n="ssDontRun">Don’t run</span>
+            </div>
+          </div>
+          <div class="ss-caption">
+            <h3 data-i18n="frStep1T">Open the details</h3>
+            <p data-i18n="frStep1D">If you downloaded the ZIP archive, extract it first. Run CheckState.exe, and when this window appears, click the highlighted «More info» link.</p>
+          </div>
+        </article>
+
+        <article class="ss-card ss-card-modal">
+          <div class="ss-dialog" data-ui aria-label="Windows SmartScreen second window">
+            <div class="ss-close" aria-hidden="true">×</div>
+            <div class="ss-heading" data-i18n="ssHeading">Windows protected your PC</div>
+            <p class="ss-body" data-i18n="ssBody">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <div class="ss-meta">
+              <div><span data-i18n="ssAppLbl">App:</span> <strong>CheckState.exe</strong></div>
+              <div><span data-i18n="ssPubLbl">Publisher:</span> <span data-i18n="ssUnknown">Unknown publisher</span></div>
+            </div>
+            <div class="ss-actions">
+              <span class="ss-btn ss-focus" data-i18n="ssRunAnyway">Run anyway</span>
+              <span class="ss-btn" data-i18n="ssDontRun">Don’t run</span>
+            </div>
+          </div>
+          <div class="ss-caption">
+            <h3 data-i18n="frStep2T">Confirm launch</h3>
+            <p data-i18n="frStep2D">Click the highlighted «Run anyway» button. Windows remembers your choice for this file, so this notice will not keep coming back.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="dl-modal-foot">
+        <a class="btn btn-tonal btn-sm" href="https://github.com/Seniireeshk0/CheckState" target="_blank" rel="noreferrer" data-i18n="frTrustBtn">Inspect source on GitHub</a>
+        <button id="dlModalOk" class="btn btn-primary" type="button" data-i18n="dlModalOk">Got it</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

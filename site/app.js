@@ -330,7 +330,11 @@
   };
 
   const langs = ['en', 'uk', 'ru'];
-  let lang = localStorage.getItem('cs-site-lang');
+  const pathMatch = location.pathname.match(/^\/(en|uk|ru)(?:\/|$)/i);
+  const queryLang = new URLSearchParams(location.search).get('lang');
+  let lang = (pathMatch && pathMatch[1].toLowerCase())
+    || (queryLang && langs.includes(queryLang.toLowerCase()) ? queryLang.toLowerCase() : null)
+    || localStorage.getItem('cs-site-lang');
   if (!langs.includes(lang)) {
     const nav = (navigator.language || '').toLowerCase();
     lang = nav.startsWith('uk') ? 'uk' : nav.startsWith('ru') ? 'ru' : 'en';
@@ -408,29 +412,16 @@
       }
     });
     updateSim();
+    const targetPath = '/' + lang;
+    if (location.pathname !== targetPath && location.pathname !== targetPath + '/') {
+      history.replaceState(null, '', targetPath + location.hash);
+    }
   }
 
   document.getElementById('langBtn').addEventListener('click', () => {
     lang = langs[(langs.indexOf(lang) + 1) % langs.length];
     localStorage.setItem('cs-site-lang', lang);
-    // Post-download Windows SmartScreen guide modal
-  const dlModal = document.getElementById('downloadModal');
-  if (dlModal && typeof dlModal.showModal === 'function') {
-    document.querySelectorAll('a[data-win-download]').forEach((link) => {
-      link.addEventListener('click', () => {
-        setTimeout(() => {
-          if (!dlModal.open) dlModal.showModal();
-        }, 120);
-      });
-    });
-    document.getElementById('dlModalClose')?.addEventListener('click', () => dlModal.close());
-    document.getElementById('dlModalOk')?.addEventListener('click', () => dlModal.close());
-    dlModal.addEventListener('click', (e) => {
-      if (e.target === dlModal) dlModal.close();
-    });
-  }
-
-  applyLang();
+    applyLang();
   });
 
   // Theme toggle
