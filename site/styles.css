@@ -27,8 +27,7 @@
   --morph-ease: cubic-bezier(0.2, 0.9, 0.3, 1.08);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --container: 1640px;
-  --gutter: clamp(18px, 3vw, 48px);
+  --gutter: clamp(18px, 5vw, 96px);
   --section-gap: clamp(72px, 10vw, 136px);
   --font: "Manrope", "Noto Sans", system-ui, -apple-system, sans-serif;
 }
@@ -109,7 +108,8 @@ button {
 }
 
 .wrap {
-  width: min(100% - var(--gutter) * 2, var(--container));
+  width: 100%;
+  padding-inline: var(--gutter);
   margin-inline: auto;
 }
 
@@ -1142,7 +1142,7 @@ dialog.dl-modal::backdrop {
 }
 
 .footer-wordmark {
-  font-size: clamp(3.4rem, 13.5vw, 11.5rem);
+  font-size: clamp(3.4rem, 11.5vw, 14rem);
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.055em;
