@@ -24,6 +24,7 @@
   --radius-morph: 14px;
 
   --spring-expressive: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --morph-ease: cubic-bezier(0.2, 0.9, 0.3, 1.08);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --container: 1240px;
@@ -205,26 +206,26 @@ button {
   gap: 10px;
   min-height: 48px;
   padding: 0 26px;
-  border-radius: var(--radius-pill);
+  border-radius: 24px;
   font-weight: 700;
   font-size: 0.98rem;
   line-height: 1;
   white-space: nowrap;
   transition:
-    border-radius 0.34s var(--spring-expressive),
-    transform 0.28s var(--spring-expressive),
+    border-radius 0.28s var(--morph-ease),
+    transform 0.22s var(--ease-out),
     background-color 0.2s var(--ease-out),
-    color 0.2s var(--ease-out);
+    color 0.2s var(--ease-out),
+    filter 0.2s var(--ease-out);
 }
 
 .btn:hover {
-  border-radius: var(--radius-morph);
-  transform: translateY(-2px);
+  border-radius: 14px;
 }
 
 .btn:active {
-  border-radius: 12px;
-  transform: scale(0.96);
+  border-radius: 10px;
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -232,9 +233,21 @@ button {
   color: var(--on-accent);
 }
 
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
 .btn-tonal {
   background: var(--surface-tonal);
   color: var(--ink);
+}
+
+.btn-tonal:hover {
+  filter: brightness(0.96);
+}
+
+body.dark .btn-tonal:hover {
+  filter: brightness(1.12);
 }
 
 .btn-surface {
@@ -242,31 +255,71 @@ button {
   color: var(--ink);
 }
 
+.btn-surface:hover {
+  background: var(--surface-tonal);
+}
+
 .btn-sm {
   min-height: 42px;
   padding: 0 18px;
+  border-radius: 21px;
   font-size: 0.9rem;
+}
+
+.btn-sm:hover {
+  border-radius: 12px;
+}
+
+.btn-sm:active {
+  border-radius: 9px;
 }
 
 .btn-icon {
   width: 42px;
   min-height: 42px;
   padding: 0;
+  border-radius: 21px;
+}
+
+.btn-icon:hover {
+  border-radius: 12px;
+}
+
+.btn-icon:active {
+  border-radius: 9px;
 }
 
 .btn-lang {
   min-width: 50px;
   min-height: 42px;
   padding: 0 14px;
+  border-radius: 21px;
   font-size: 0.88rem;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
 
+.btn-lang:hover {
+  border-radius: 12px;
+}
+
+.btn-lang:active {
+  border-radius: 9px;
+}
+
 .btn-lg {
   min-height: 58px;
   padding: 0 34px;
+  border-radius: 29px;
   font-size: 1.05rem;
+}
+
+.btn-lg:hover {
+  border-radius: 16px;
+}
+
+.btn-lg:active {
+  border-radius: 12px;
 }
 
 /* Typography */
@@ -624,15 +677,14 @@ section[id] {
   background: var(--surface);
   color: var(--ink);
   transition:
-    border-radius 0.3s var(--spring-expressive),
-    transform 0.25s var(--spring-expressive),
+    border-radius 0.28s var(--morph-ease),
+    transform 0.22s var(--ease-out),
     background-color 0.2s var(--ease-out),
     color 0.2s var(--ease-out);
 }
 
 .sim-toggle:hover {
   border-radius: 14px;
-  transform: translateY(-2px);
 }
 
 .sim-toggle[aria-pressed="true"] {
@@ -773,13 +825,11 @@ body.dark .bundle-btn {
   gap: 20px;
   align-items: center;
   transition:
-    background-color 0.2s var(--ease-out),
-    transform 0.25s var(--spring-expressive);
+    background-color 0.2s var(--ease-out);
 }
 
 .dl-row:hover {
   background: var(--surface-tonal);
-  transform: translateX(4px);
 }
 
 .dl-info h3 {
